@@ -23,8 +23,8 @@
   button:disabled{opacity:.45}
   .row{display:flex;gap:8px}.row>*{flex:1}
   #reader{width:100%;border-radius:10px;overflow:hidden}
-  #reader video{width:100%!important;height:200px!important;object-fit:cover;border-radius:10px}
-  #reader img[alt="Info icon"], #reader #qr-shaded-region{display:none!important}
+  #reader video{border-radius:10px}
+  #reader{max-width:420px;margin:0 auto}
   .small{font-size:13px;color:var(--mute)}
   .hidden{display:none!important}
   /* result card */
@@ -83,6 +83,11 @@
       <button class="primary" id="btnCam">Start camera</button>
       <button id="btnClear">Clear</button>
     </div>
+    <label class="small" style="display:block;margin:8px 0 0;text-align:center">
+      Live camera not reading? <a href="#" id="lnkPhoto"><b>Scan with photo</b></a>
+      <input type="file" id="inPhoto" accept="image/*" capture="environment" class="hidden">
+    </label>
+    <div id="photoBox" class="hidden"></div>
     <p class="small" id="camMsg" style="margin:6px 0 0"></p>
   </div>
 
@@ -339,12 +344,33 @@ function onScan(text) {
 async function toggleCam() {
   if (typeof Html5Qrcode === 'undefined') { $('camMsg').textContent = 'Scanner did not load (no internet when the page opened). Reload the page, or use search.'; return; }
   if (scanning) { await scanner.stop(); scanning = false; $('btnCam').textContent = 'Start camera'; return; }
-  scanner = scanner || new Html5Qrcode('reader', {formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE], verbose: false});
+  scanner = scanner || new Html5Qrcode('reader', {formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE], verbose: false,
+    experimentalFeatures: {useBarCodeDetectorIfSupported: true}});
   try {
     await scanner.start({facingMode: 'environment'},
-      {fps: 15, aspectRatio: 1.7}, onScan, () => {});
+      {fps: 10, qrbox: (w, h) => { const s = Math.max(160, Math.floor(Math.min(w, h) * 0.7)); return {width: s, height: s}; },
+       disableFlip: true, videoConstraints: {facingMode: 'environment'}}, onScan, () => {});
     scanning = true; $('btnCam').textContent = 'Stop camera'; $('camMsg').textContent = 'Camera on – show the QR code.';
-  } catch (e) { $('camMsg').textContent = 'Camera not available: ' + e + '. Allow camera access for this site.'; }
+  } catch (e) {
+    $('camMsg').innerHTML = 'Camera not available: ' + esc(e) + '.<br>iPhone: open this link in <b>Safari</b> (not inside WhatsApp/Gmail), ' +
+      'and allow camera: Settings → Safari → Camera → Allow. Or use <b>Scan with photo</b>.';
+  }
+}
+
+async function scanPhoto(file) {
+  if (!file) return;
+  if (typeof Html5Qrcode === 'undefined') { $('camMsg').textContent = 'Scanner did not load. Reload the page, or use search.'; return; }
+  $('camMsg').textContent = 'Reading photo…';
+  try {
+    if (scanning) { await scanner.stop(); scanning = false; $('btnCam').textContent = 'Start camera'; }
+    const ph = new Html5Qrcode('photoBox', {formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE], verbose: false});
+    const text = await ph.scanFile(file, false);
+    $('camMsg').textContent = '';
+    last = {code: '', t: 0};
+    onScan(text);
+  } catch (e) {
+    $('camMsg').textContent = 'No QR code found in the photo. Take it closer, straight on, with the QR filling most of the picture.';
+  } finally { $('inPhoto').value = ''; }
 }
 
 /* ---------------- search ---------------- */
@@ -419,6 +445,8 @@ fillDesks();
 $('btnLogin').onclick = login;
 $('inPin').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
 $('btnCam').onclick = toggleCam;
+$('lnkPhoto').onclick = e => { e.preventDefault(); $('inPhoto').click(); };
+$('inPhoto').onchange = e => scanPhoto(e.target.files[0]);
 $('btnClear').onclick = () => { shownId = null; $('result').innerHTML = ''; last = {code: '', t: 0}; };
 $('inSearch').addEventListener('input', localSearch);
 $('inSearch').addEventListener('keydown', e => { if (e.key === 'Enter') { const p = resolve($('inSearch').value); if (p) pick(p.id); else localSearch(); } });
