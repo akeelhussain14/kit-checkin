@@ -3,74 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Welcome Kit Check-in</title>
+<title>IGC 2026 – Registration Desk</title>
 <style>
-  :root{--bg:#f4f5f7;--card:#fff;--ink:#1d2330;--mute:#6b7280;--line:#e3e6ea;
-        --green:#15803d;--greenbg:#e8f6ec;--red:#b91c1c;--redbg:#fdecec;--amber:#b45309;--amberbg:#fff4e0;
-        --grey:#374151;--greybg:#eef0f3;--blue:#1d4ed8}
+  :root{--ink:#1d2330;--mute:#6b7280;--line:#e3e6ea;--bg:#f4f5f7;--blue:#1d4ed8;
+        --green:#15803d;--greenbg:#e7f6ec;--amber:#b45309;--amberbg:#fff3df;--red:#b91c1c;--redbg:#fdecec;--grey:#374151;--greybg:#eef0f3}
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
-  header{position:sticky;top:0;z-index:5;background:#1d2330;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
-  header b{font-size:17px}
-  .dot{width:10px;height:10px;border-radius:50%;background:#9ca3af;display:inline-block}
-  .dot.on{background:#22c55e}.dot.off{background:#ef4444}
-  .hdr-right{margin-left:auto;font-size:13px;opacity:.9;text-align:right}
-  main{max-width:560px;margin:0 auto;padding:12px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+  header{position:sticky;top:0;z-index:9;background:#1d2330;color:#fff;padding:9px 12px;display:flex;align-items:center;gap:9px}
+  header b{font-size:18px}
+  .dot{width:11px;height:11px;border-radius:50%;background:#9ca3af;flex:0 0 11px}.dot.on{background:#22c55e}.dot.off{background:#ef4444}
+  .hdr-r{margin-left:auto;text-align:right;font-size:12.5px;line-height:1.35;opacity:.92}
+  .sync{color:#fcd34d;font-weight:600}
+  main{max-width:560px;margin:0 auto;padding:10px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
   label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
   input,select{width:100%;font-size:17px;padding:11px;border:1px solid #cfd4da;border-radius:9px;background:#fff}
   button{font-size:17px;padding:12px 14px;border:0;border-radius:10px;background:#e5e7eb;color:var(--ink);cursor:pointer}
   button.primary{background:var(--blue);color:#fff}
-  button.go{background:var(--green);color:#fff;font-size:22px;font-weight:700;padding:18px;width:100%}
-  button.warn{background:var(--red);color:#fff}
-  button:disabled{opacity:.5}
+  button:disabled{opacity:.45}
   .row{display:flex;gap:8px}.row>*{flex:1}
   #reader{width:100%;border-radius:10px;overflow:hidden}
-  #reader video{width:100%!important}
-  .result{border-radius:12px;padding:16px;margin-bottom:12px;border:2px solid}
-  .result h2{margin:0 0 4px;font-size:24px}
-  .result .big{font-size:15px;letter-spacing:.5px;font-weight:700}
-  .result .meta{color:#374151;margin:6px 0 12px}
-  .r-green{background:var(--greenbg);border-color:var(--green)} .r-green h3{color:var(--green)}
-  .r-red{background:var(--redbg);border-color:var(--red)} .r-red h3{color:var(--red)}
-  .r-amber{background:var(--amberbg);border-color:var(--amber)} .r-amber h3{color:var(--amber)}
-  .r-grey{background:var(--greybg);border-color:var(--grey)} .r-grey h3{color:var(--grey)}
-  .result h3{margin:0 0 8px;font-size:20px;text-transform:uppercase;letter-spacing:.5px}
-  .list-item{padding:10px;border-bottom:1px solid var(--line);cursor:pointer}
-  .list-item:last-child{border-bottom:0}
+  #reader video{border-radius:10px}
+  #reader{max-width:420px;margin:0 auto}
   .small{font-size:13px;color:var(--mute)}
   .hidden{display:none!important}
-  .badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:600}
-  .b-d{background:var(--redbg);color:var(--red)} .b-p{background:var(--greenbg);color:var(--green)}
-  table{width:100%;border-collapse:collapse;font-size:15px} td{padding:6px 4px;border-bottom:1px solid var(--line)}
-  .problems{background:var(--redbg);border:1px solid var(--red)}
+  /* result card */
+  .res{border-radius:14px;overflow:hidden;border:2px solid var(--line);background:#fff;margin-bottom:10px}
+  .banner{padding:12px 14px;font-weight:800;font-size:19px;letter-spacing:.2px}
+  .b-ok{background:var(--green);color:#fff}.b-wrong{background:var(--amber);color:#fff}.b-unk{background:var(--grey);color:#fff}
+  .b-wrong .go{font-size:30px;display:block;margin-top:2px}
+  .who{padding:12px 14px 4px}
+  .who .nm{font-size:23px;font-weight:700;line-height:1.2}
+  .who .id{font-size:26px;font-weight:800;letter-spacing:1px;margin:4px 0}
+  .who .meta{color:#374151;font-size:15px}
+  .acts{padding:8px 14px 14px}
+  .act{margin-top:10px}
+  .btn-big{width:100%;font-size:21px;font-weight:700;padding:17px;border-radius:12px;color:#fff}
+  .btn-reg{background:var(--blue)}.btn-kit{background:var(--green)}
+  .done{border-radius:12px;padding:12px 14px;background:var(--greenbg);color:#14532d;font-weight:600;font-size:16px}
+  .done.saving{background:#fff8e1;color:#7c5a00}
+  .done small{display:block;font-weight:400;color:#374151;margin-top:2px}
+  .waiting{border-radius:12px;padding:13px 14px;background:var(--greybg);color:var(--mute);font-weight:600;text-align:center}
+  .warnline{margin:10px 14px 0;padding:10px;border-radius:10px;background:var(--redbg);color:var(--red);font-weight:600}
+  .undo{font-size:13px;padding:6px 10px;margin-top:6px;background:#fff;border:1px solid #d1d5db;color:var(--red)}
+  .li{padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}.li:last-child{border-bottom:0}
+  .pill{display:inline-block;font-size:12px;padding:1px 7px;border-radius:20px;margin-left:4px;background:var(--greybg)}
+  .p-ok{background:var(--greenbg);color:var(--green)}
+  table{width:100%;border-collapse:collapse;font-size:15px} td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+  #problems{background:var(--redbg);border:1px solid var(--red)}
 </style>
 </head>
 <body>
-
 <header>
   <span class="dot" id="netDot"></span>
-  <b id="hdrDesk">Kit Check-in</b>
-  <div class="hdr-right"><div id="hdrInfo"></div><div id="hdrQueue"></div></div>
+  <b id="hdrDesk">IGC 2026 Desk</b>
+  <div class="hdr-r"><div id="hdrInfo"></div><div id="hdrSync" class="sync"></div></div>
 </header>
 
 <main>
-
-<!-- ============ LOGIN ============ -->
+<!-- ================= SIGN-IN ================= -->
 <section id="login" class="card">
-  <h2 style="margin-top:0">Desk sign-in</h2>
+  <h2 style="margin:4px 0 6px">Desk sign-in</h2>
   <label>Desk</label>
-  <select id="inDesk">
-    <option>Desk 1</option><option>Desk 2</option><option>Desk 3</option><option>Desk 4</option>
-    <option>Desk 5</option><option>Desk 6</option><option>Desk 7</option><option>Desk 8</option>
-    <option>Desk 9</option><option>Spot registration</option><option>Coordinator</option>
-  </select>
-  <label>This desk serves</label>
-  <select id="inServes">
-    <option value="FP">Faculty &amp; Sponsors</option>
-    <option value="S">Students</option>
-    <option value="ALL">Everyone</option>
-  </select>
+  <select id="inDesk"></select>
   <label>PIN</label>
   <input id="inPin" type="password" inputmode="numeric" autocomplete="off">
   <div style="height:12px"></div>
@@ -78,451 +73,396 @@
   <p class="small" id="loginMsg"></p>
 </section>
 
-<!-- ============ APP ============ -->
+<!-- ================= DESK ================= -->
 <section id="app" class="hidden">
+  <div id="problems" class="card hidden"></div>
 
-  <div id="problems" class="card problems hidden"></div>
-
-  <div id="resultBox"></div>
-
-  <div class="card">
+  <div class="card" style="padding:8px">
     <div id="reader"></div>
-    <div class="row" style="margin-top:10px">
+    <div class="row" style="margin-top:8px">
       <button class="primary" id="btnCam">Start camera</button>
-      <button id="btnNext" class="hidden">Scan next</button>
+      <button id="btnClear">Clear</button>
     </div>
-    <p class="small" id="camMsg"></p>
+    <label class="small" style="display:block;margin:8px 0 0;text-align:center">
+      Live camera not reading? <a href="#" id="lnkPhoto"><b>Scan with photo</b></a>
+      <input type="file" id="inPhoto" accept="image/*" capture="environment" class="hidden">
+    </label>
+    <div id="photoBox" class="hidden"></div>
+    <p class="small" id="camMsg" style="margin:6px 0 0"></p>
   </div>
 
+  <div id="result"></div>
+
   <div class="card">
-    <label style="margin-top:0">Type ID (if scan fails)</label>
+    <label style="margin-top:0">No QR? Search name or ID (e.g. "Ravi", "DE-2163" or "2163")</label>
     <div class="row">
-      <input id="inId" placeholder="IGC-S-7K3QM" autocapitalize="characters" autocomplete="off">
-      <button class="primary" style="flex:0 0 90px" id="btnFind">Find</button>
-    </div>
-    <label>No QR? Search name / email / phone</label>
-    <div class="row">
-      <input id="inSearch" placeholder="at least 3 letters" autocomplete="off">
-      <button style="flex:0 0 90px" id="btnSearch">Search</button>
+      <input id="inSearch" autocomplete="off" placeholder="Name or ID">
+      <button style="flex:0 0 auto" id="btnMore" title="Also search email / phone on the server">Email / phone</button>
     </div>
     <div id="searchOut"></div>
   </div>
 
-  <div class="card" id="regCard">
-    <button style="width:100%" id="btnShowReg">+ Spot registration</button>
-    <div id="regForm" class="hidden">
-      <label>Full name *</label><input id="rName">
-      <label>Email</label><input id="rEmail" type="email">
-      <label>Phone</label><input id="rPhone" inputmode="tel">
-      <label>Category</label>
-      <select id="rCat"><option>Student</option><option>Faculty</option><option>Sponsor</option><option>Other</option></select>
-      <label>Institution</label><input id="rInst">
-      <div style="height:12px"></div>
-      <button class="go" id="btnReg">Register + give kit</button>
-      <p class="small">Write the new ID shown on screen on the kit label.</p>
-    </div>
-  </div>
-
-  <div class="card" id="adminCard">
-    <div class="row">
-      <button id="btnStats">Show counts</button>
-      <button id="btnReload">Reload list</button>
-    </div>
+  <div class="card hidden" id="adminCard">
+    <div class="row"><button id="btnStats">Show counts</button><button id="btnReload">Reload list</button></div>
     <div id="statsOut"></div>
   </div>
 
-  <div class="small" style="text-align:center;padding:8px">
-    <span id="footInfo"></span> · <a href="#" id="lnkLogout">Change desk</a>
-  </div>
+  <p class="small" style="text-align:center"><span id="footInfo"></span> · <a href="#" id="lnkOut">Change desk</a></p>
 </section>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
-/* =====================================================================
-   SETTINGS — paste your Apps Script Web App URL here (ends with /exec)
-   ===================================================================== */
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxOOkKrut-VIpRLO6Fgo1vckbEShvMBysZLWTGJwy4ylnj5pehFiW-4FE5UV7BRlX5R/exec';
-const EVENT_PREFIX = 'IGC';
-const LIST_REFRESH_SECONDS = 60;     // re-download statuses from the sheet
-const QUEUE_RETRY_SECONDS = 15;      // retry offline deliveries
-/* ===================================================================== */
+/* ======================================================================
+   SETTINGS – paste the Apps Script Web App URL (ends with /exec)
+   ====================================================================== */
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx4x96gVvI5vH2RGnj0_kJhjONSx5NbVfvYOzfSGn76sEu84_qphtjToppkYYnofeAmiQ/exec';
+const NUM_DESKS = 10;
+const LIST_REFRESH_SECONDS = 60;
+/* ====================================================================== */
 
 const $ = id => document.getElementById(id);
-const LS = {
-  get: (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(SCRIPT_URL + '|' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(SCRIPT_URL + '|' + k, JSON.stringify(v)); } catch (e) {} },
 };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const DONE = {reg: 'Completed', kit: 'Delivered'};
 
-let cfg = LS.get('cfg', null);          // {desk, serves, pin, admin}
-let people = {};                        // id -> person
-let queue = LS.get('queue', []);        // offline deliveries [{id, clientTime}]
-let problems = LS.get('problems', []);  // sync conflicts to show the volunteer
-let lastListAt = LS.get('lastListAt', 0);
-let scanner = null, scanning = false, lastScan = {code: '', t: 0};
-let online = true;
-let currentId = null;              // ID currently shown on screen
+let cfg = store.get('cfg', null);           // {desk: 'Desk 5', deskNo: 5, pin, admin}
+let people = {};                            // ID -> person
+let byToken = {};                           // token -> ID
+let queue = store.get('queue', []);         // taps not yet saved: [{id, what, clientTime}]
+let problems = store.get('problems', []);
+let listAt = store.get('listAt', 0);
+let online = true, working = false;
+let shownId = null, overrideId = null;
+let scanner = null, scanning = false, last = {code: '', t: 0};
 
 /* ---------------- server ---------------- */
-async function api(action, extra = {}, timeoutMs = 15000) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+async function api(action, extra = {}, ms = 20000) {
+  const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), ms);
   try {
-    const res = await fetch(SCRIPT_URL, {
-      method: 'POST', redirect: 'follow', signal: ctrl.signal,
+    const res = await fetch(SCRIPT_URL, {method: 'POST', redirect: 'follow', signal: ctl.signal,
       headers: {'Content-Type': 'text/plain;charset=utf-8'},
-      body: JSON.stringify(Object.assign({action, pin: cfg && cfg.pin, desk: cfg && cfg.desk}, extra)),
-    });
-    const data = await res.json();
-    setOnline(true);
-    return data;
-  } catch (e) {
-    setOnline(false);
-    const err = new Error('offline'); err.offline = true; throw err;
-  } finally { clearTimeout(timer); }
+      body: JSON.stringify(Object.assign({action, pin: cfg && cfg.pin, desk: cfg && cfg.desk}, extra))});
+    const data = await res.json(); setOnline(true); return data;
+  } catch (e) { setOnline(false); const err = new Error('offline'); err.offline = true; throw err; }
+  finally { clearTimeout(tm); }
 }
+function setOnline(v) { online = v; $('netDot').className = 'dot ' + (v ? 'on' : 'off'); header(); }
 
-function setOnline(v) {
-  online = v;
-  $('netDot').className = 'dot ' + (v ? 'on' : 'off');
-  renderHeader();
+/* ---------------- local list ---------------- */
+function index() { byToken = {}; for (const p of Object.values(people)) if (p.t) byToken[p.t] = p.id; }
+function saveList() { store.set('people', Object.values(people)); }
+function loadCached() { people = {}; for (const p of store.get('people', [])) people[p.id] = p; index(); }
+function applyQueued(p) {               // keep taps that are still waiting to be saved
+  for (const q of queue) if (q.id === p.id) {
+    if (q.what === 'reg' && p.rs !== DONE.reg) Object.assign(p, {rs: DONE.reg, ra: q.local, rd: cfg.desk, _sv_reg: 1});
+    if (q.what === 'kit' && p.ks !== DONE.kit) Object.assign(p, {ks: DONE.kit, ka: q.local, kd: cfg.desk, _sv_kit: 1});
+  }
+  return p;
 }
-
-/* ---------------- list ---------------- */
-function loadCachedList() {
-  const arr = LS.get('people', []);
-  people = {}; arr.forEach(p => people[p.id.toUpperCase()] = p);
-}
-function saveList() { LS.set('people', Object.values(people)); }
-
-async function refreshList(showMsg) {
+async function refreshList() {
   try {
-    const r = await api('list', {}, 30000);
-    if (!r.ok) { if (showMsg) toast(r.error); return false; }
-    const fresh = {};
-    r.people.forEach(p => fresh[p.id.toUpperCase()] = p);
-    // keep local "pending sync" marks for anything still in the offline queue
-    queue.forEach(q => { const p = fresh[q.id]; if (p && p.status !== 'Delivered') { p.status = 'Delivered'; p.desk = cfg.desk; p.at = 'offline – syncing'; } });
-    people = fresh; saveList();
-    lastListAt = Date.now(); LS.set('lastListAt', lastListAt);
-    renderHeader();
-    return true;
-  } catch (e) { renderHeader(); return false; }
+    const r = await api('list', {}, 40000);
+    if (!r.ok) return false;
+    const fresh = {}; for (const p of r.people) fresh[p.id] = applyQueued(p);
+    people = fresh; index(); saveList();
+    listAt = Date.now(); store.set('listAt', listAt);
+    if (shownId && people[shownId]) render(people[shownId]);
+    header(); return true;
+  } catch (e) { header(); return false; }
 }
 
 /* ---------------- header ---------------- */
-function renderHeader() {
+function header() {
   if (!cfg) return;
-  $('hdrDesk').textContent = cfg.desk + (cfg.admin ? ' (admin)' : '');
-  const n = Object.keys(people).length;
-  const ago = lastListAt ? Math.round((Date.now() - lastListAt) / 1000) : null;
-  $('hdrInfo').textContent = (online ? 'Online' : 'OFFLINE') + ' · ' + n + ' people' + (ago != null ? ' · list ' + (ago < 90 ? ago + 's' : Math.round(ago / 60) + 'm') + ' old' : '');
-  $('hdrQueue').textContent = queue.length ? queue.length + ' waiting to sync' : '';
-  $('footInfo').textContent = 'Serves: ' + ({FP: 'Faculty & Sponsors', S: 'Students', ALL: 'Everyone'})[cfg.serves];
+  $('hdrDesk').textContent = cfg.desk + (cfg.admin ? ' · admin' : '');
+  const age = listAt ? Math.round((Date.now() - listAt) / 1000) : null;
+  $('hdrInfo').textContent = (online ? 'Online' : 'OFFLINE') + ' · ' + Object.keys(people).length + ' people' +
+    (age != null ? ' · list ' + (age < 90 ? age + 's' : Math.round(age / 60) + 'm') + ' old' : '');
+  $('hdrSync').textContent = queue.length ? queue.length + ' tap(s) saving…' : '';
+  $('footInfo').textContent = cfg.desk;
 }
 
-/* ---------------- feedback ---------------- */
+/* ---------------- sounds ---------------- */
 let actx = null;
-function beep(ok) {
+function beep(kind) {   // 'ok' | 'warn'
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-    const o = actx.createOscillator(), g = actx.createGain();
-    o.frequency.value = ok ? 880 : 220; o.connect(g); g.connect(actx.destination);
-    g.gain.value = 0.15; o.start(); o.stop(actx.currentTime + (ok ? 0.12 : 0.4));
+    const o = actx.createOscillator(), g = actx.createGain(); o.connect(g); g.connect(actx.destination);
+    o.frequency.value = kind === 'ok' ? 900 : 260; g.gain.value = .15; o.start(); o.stop(actx.currentTime + (kind === 'ok' ? .1 : .35));
   } catch (e) {}
-  if (navigator.vibrate) navigator.vibrate(ok ? 60 : [200, 80, 200]);
-}
-function toast(msg) { $('camMsg').textContent = msg; }
-
-/* ---------------- category / desk check ---------------- */
-function catCode(p) {
-  const parts = String(p.id).split('-');
-  if (parts.length >= 3 && parts[1].length === 1) return parts[1];
-  const c = String(p.category || '').toLowerCase();
-  return c.startsWith('fac') ? 'F' : c.startsWith('spo') ? 'P' : c.startsWith('stu') ? 'S' : 'X';
-}
-function wrongDesk(p) {
-  if (!cfg || cfg.serves === 'ALL') return false;
-  const c = catCode(p);
-  if (c === 'W' || c === 'X') return false;
-  return cfg.serves === 'FP' ? c === 'S' : (c === 'F' || c === 'P');
+  if (navigator.vibrate) navigator.vibrate(kind === 'ok' ? 50 : [180, 70, 180]);
 }
 
-/* ---------------- result card ---------------- */
-function showPerson(p, opts = {}) {
-  const box = $('resultBox');
-  if (!p) {
-    beep(false);
-    box.innerHTML = `<div class="result r-grey"><h3>Not registered</h3>
-      <h2>${esc(opts.id || '')}</h2><div class="meta">This ID is not in the list. Send the person to <b>Spot registration</b>.</div></div>`;
-    return;
-  }
-  const delivered = String(p.status).toLowerCase() === 'delivered';
-  const info = `<h2>${esc(p.name)}</h2>
-    <div class="big">${esc(p.id)}</div>
-    <div class="meta">${esc(p.category)}${p.inst ? ' · ' + esc(p.inst) : ''}</div>`;
-  if (delivered) {
-    beep(false);
-    const undo = cfg.admin ? `<button class="warn" style="width:100%" onclick="undoDelivery('${esc(p.id)}')">Undo (set back to Pending)</button>` : '';
-    box.innerHTML = `<div class="result r-red"><h3>Already collected</h3>${info}
-      <div class="meta"><b>${esc(p.at)}</b> at <b>${esc(p.desk)}</b>${opts.note ? '<br>' + esc(opts.note) : ''}</div>${undo}</div>`;
-  } else if (wrongDesk(p) && !opts.force) {
-    beep(false);
-    box.innerHTML = `<div class="result r-amber"><h3>Wrong desk</h3>${info}
-      <div class="meta">This person should go to the <b>${catCode(p) === 'S' ? 'Student' : 'Faculty / Sponsor'}</b> desk.</div>
-      <button style="width:100%" onclick="forceShow('${esc(p.id)}')">Give kit here anyway</button></div>`;
-  } else {
-    beep(true);
-    box.innerHTML = `<div class="result r-green"><h3>Registered · kit pending</h3>${info}
-      <button class="go" id="btnDeliver" onclick="deliver('${esc(p.id)}')">✓ Deliver kit</button></div>`;
-  }
-  box.scrollIntoView({behavior: 'smooth', block: 'start'});
+/* ---------------- find a person ---------------- */
+function resolve(raw) {
+  const q = String(raw || '').trim().toUpperCase();
+  if (!q) return null;
+  if (byToken[q]) return people[byToken[q]];
+  if (people[q]) return people[q];
+  if (/^\d{3,5}$/.test(q)) { const hits = Object.values(people).filter(p => p.id.endsWith('-' + q)); if (hits.length === 1) return hits[0]; }
+  return null;
 }
-function forceShow(id) { showPerson(people[id], {force: true}); }
 
-function lookupLocal(raw) {
-  const id = String(raw || '').trim().toUpperCase();
-  if (!id) return;
-  const p = people[id];
-  currentId = id;
-  showPerson(p, {id});
-  // background check against the live sheet, in case another desk just delivered
-  // (also catches walk-ins registered after this phone downloaded the list)
-  if (online) {
-    api('lookup', {id}).then(r => {
-      if (!r.ok || currentId !== id || queue.some(q => q.id === id)) return;
-      if (r.found) {
-        const cur = people[id];
-        if (!cur || r.person.status !== cur.status) {
-          people[id] = r.person; saveList();
-          showPerson(r.person, {id});
+function openPerson(p, raw) {
+  shownId = p ? p.id : null;
+  overrideId = null;
+  if (!p) { renderUnknown(raw); beep('warn'); return; }
+  render(p);
+  $('result').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  const right = cfg.admin || String(p.d) === String(cfg.deskNo);
+  beep(right && (p.rs !== DONE.reg || p.ks !== DONE.kit) ? 'ok' : 'warn');
+  // background check with the live sheet (another desk may have just acted)
+  if (online && !queue.some(q => q.id === p.id)) {
+    api('lookup', {q: p.id}).then(r => {
+      if (r.ok && r.found) {
+        const cur = people[p.id];
+        if (!cur || cur.rs !== r.person.rs || cur.ks !== r.person.ks) {
+          people[p.id] = applyQueued(r.person); saveList();
+          if (shownId === p.id) render(people[p.id]);
         }
       }
     }).catch(() => {});
   }
 }
 
-/* ---------------- deliver ---------------- */
-async function deliver(id) {
-  currentId = null;   // stop background lookups from redrawing this card
-  const btn = $('btnDeliver');
-  if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
-  const clientTime = Date.now();
+/* ---------------- result card ---------------- */
+function renderUnknown(raw) {
+  $('result').innerHTML = `<div class="res"><div class="banner b-unk">QR not recognised</div>
+    <div class="who"><div class="meta">This code is not in the attendee list${raw ? ' (' + esc(String(raw).slice(0, 20)) + ')' : ''}.
+    Search by name or ID below. If the person is not registered, send them to <b>Desk 11 – Spot registration</b>.</div></div><div style="height:12px"></div></div>`;
+  $('result').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+function render(p) {
+  const right = cfg.admin || String(p.d) === String(cfg.deskNo);
+  const handleHere = right || overrideId === p.id;
+  const banner = right
+    ? `<div class="banner b-ok">✓ Correct desk – Desk ${esc(p.d)}</div>`
+    : `<div class="banner b-wrong">WRONG DESK<span class="go">Go to DESK ${esc(p.d)}</span></div>`;
+  const who = `<div class="who"><div class="nm">${esc(p.n)}</div><div class="id">${esc(p.id)}</div>
+    <div class="meta">${esc(p.c || p.g)}${p.c && p.g && p.c !== p.g ? ' · ' + esc(p.g) : ''}</div>
+    <div class="meta">${esc(p.a)}</div></div>`;
+  const reg = p.rs === DONE.reg;
+  const kit = p.ks === DONE.kit;
+  const undo = w => cfg.admin && !p['_sv_' + w] ? `<button class="undo" onclick="undoAct('${esc(p.id)}','${w}')">Undo</button>` : '';
+  const doneBox = (w, title, at, desk) => `<div class="done ${p['_sv_' + w] ? 'saving' : ''}">✓ ${title}
+      <small>${esc(at)} · ${esc(desk)}${p['_sv_' + w] ? ' · saving…' : ''}</small>${undo(w)}</div>`;
+  let acts = '';
+  if (!handleHere) {
+    acts = `<div class="act"><button style="width:100%" onclick="overrideId='${esc(p.id)}';render(people['${esc(p.id)}'])">Handle at this desk anyway</button></div>`;
+    if (reg || kit) acts = statusOnly(p) + acts;
+  } else {
+    acts += '<div class="act">' + (reg ? doneBox('reg', 'Registration completed (ID card given)', p.ra, p.rd)
+          : `<button class="btn-big btn-reg" onclick="tap('${esc(p.id)}','reg')">Registration Completed</button>`) + '</div>';
+    acts += '<div class="act">' + (kit ? doneBox('kit', 'Kit delivered', p.ka, p.kd)
+          : reg ? `<button class="btn-big btn-kit" onclick="tap('${esc(p.id)}','kit')">Kit Delivered</button>`
+                : `<div class="waiting">Kit Delivered – after registration</div>`) + '</div>';
+  }
+  const warn = p._warn ? `<div class="warnline">${esc(p._warn)}</div>` : '';
+  $('result').innerHTML = `<div class="res">${banner}${who}${warn}<div class="acts">${acts}</div></div>`;
+}
+function statusOnly(p) {
+  return `<div class="small" style="margin-top:6px">Registration: ${p.rs === DONE.reg ? '✓ ' + esc(p.ra) + ' · ' + esc(p.rd) : 'pending'}<br>
+          Kit: ${p.ks === DONE.kit ? '✓ ' + esc(p.ka) + ' · ' + esc(p.kd) : 'pending'}</div>`;
+}
+
+/* ---------------- taps (instant on screen, saved in background) ---------------- */
+function nowLocal() { return new Date().toLocaleString('en-IN', {day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false}); }
+function tap(id, what) {
+  const p = people[id]; if (!p) return;
+  if (what === 'kit' && p.rs !== DONE.reg) return;
+  if ((what === 'reg' ? p.rs : p.ks) === DONE[what]) return;
+  const local = nowLocal();
+  if (what === 'reg') Object.assign(p, {rs: DONE.reg, ra: local, rd: cfg.desk, _sv_reg: 1});
+  else Object.assign(p, {ks: DONE.kit, ka: local, kd: cfg.desk, _sv_kit: 1});
+  delete p._warn;
+  queue.push({id, what, clientTime: Date.now(), local}); store.set('queue', queue);
+  saveList(); beep('ok'); render(p); header();
+  pump();
+}
+
+async function pump() {               // sends queued taps one by one, in order
+  if (working || !queue.length) return;
+  working = true;
   try {
-    const r = await api('deliver', {id});
-    if (!r.ok) { toast(r.error); if (btn) { btn.disabled = false; btn.textContent = '✓ Deliver kit'; } return; }
-    if (r.result === 'delivered') {
-      people[id] = r.person; saveList();
-      beep(true);
-      $('resultBox').innerHTML = `<div class="result r-green"><h3>✓ Kit delivered</h3><h2>${esc(r.person.name)}</h2>
-        <div class="big">${esc(id)}</div><div class="meta">Saved to sheet · ${esc(r.person.at)}</div></div>`;
-    } else if (r.result === 'already') {
-      people[id] = r.person; saveList();
-      showPerson(r.person, {note: 'Another desk delivered this just before you.'});
-    } else {
-      showPerson(null, {id});
-    }
-  } catch (e) {
-    // offline: keep it on the phone and sync later
-    if (!queue.some(q => q.id === id)) queue.push({id, clientTime});
-    LS.set('queue', queue);
-    if (people[id]) { people[id].status = 'Delivered'; people[id].desk = cfg.desk; people[id].at = 'offline – syncing'; saveList(); }
-    beep(true);
-    $('resultBox').innerHTML = `<div class="result r-amber"><h3>Saved on this phone</h3><h2>${esc(people[id] ? people[id].name : id)}</h2>
-      <div class="big">${esc(id)}</div><div class="meta">No internet. Give the kit — it will sync automatically when the connection is back. Do not close this browser tab's data.</div></div>`;
-    renderHeader();
-  }
-  resumeAfterResult();
-}
-
-async function flushQueue() {
-  if (!queue.length) return;
-  const pending = queue.slice();
-  for (const q of pending) {
-    try {
-      const r = await api('deliver', {id: q.id, clientTime: q.clientTime});
-      if (!r.ok) continue;
-      queue = queue.filter(x => x.id !== q.id); LS.set('queue', queue);
-      if (r.person) { people[q.id] = r.person; saveList(); }
-      if (r.result === 'already' && r.person && r.person.desk !== cfg.desk) {
-        problems.push(`${q.id} (${r.person.name}): given here while offline, but ALREADY collected at ${r.person.desk}, ${r.person.at}. Inform coordinator.`);
-        LS.set('problems', problems); renderProblems();
+    while (queue.length) {
+      const q = queue[0];
+      let r;
+      try { r = await api('mark', {id: q.id, what: q.what, clientTime: q.clientTime}); }
+      catch (e) { break; }                              // offline: retry later
+      if (!r.ok) { if (/busy/i.test(r.error || '')) break; problem(`${q.id}: ${r.error}`); queue.shift(); store.set('queue', queue); continue; }
+      queue.shift(); store.set('queue', queue);
+      const p = r.person ? Object.assign({}, r.person) : people[q.id];
+      if (r.result === 'already' && p) {
+        const d = q.what === 'reg' ? p.rd : p.kd;
+        if (d !== cfg.desk) {
+          p._warn = `${q.what === 'reg' ? 'Registration' : 'Kit'} was ALREADY done at ${d} (${q.what === 'reg' ? p.ra : p.ka}). Inform the coordinator.`;
+          problem(`${p.id} ${p.n}: ${p._warn}`);
+        }
+      } else if (r.result === 'need_reg' && p) {
+        p._warn = 'Kit not saved: registration is not recorded. Tap Registration Completed first.';
       } else if (r.result === 'not_found') {
-        problems.push(`${q.id}: delivered offline but ID not in sheet. Inform coordinator.`);
-        LS.set('problems', problems); renderProblems();
+        problem(`${q.id}: not found in the sheet.`);
       }
-    } catch (e) { break; }   // still offline
-  }
-  renderHeader();
+      if (p) { people[p.id] = applyQueued(p); saveList(); if (shownId === p.id) render(people[p.id]); }
+      header();
+    }
+  } finally { working = false; header(); }
 }
+setInterval(pump, 8000);
+window.addEventListener('online', pump);
 
+function problem(msg) { problems.push(new Date().toLocaleTimeString() + ' – ' + msg); store.set('problems', problems); renderProblems(); }
 function renderProblems() {
   const el = $('problems');
   if (!problems.length) { el.classList.add('hidden'); return; }
   el.classList.remove('hidden');
-  el.innerHTML = '<b>Sync problems</b><ul>' + problems.map(p => '<li>' + esc(p) + '</li>').join('') +
-    '</ul><button onclick="problems=[];LS.set(\'problems\',[]);renderProblems()">Clear (after informing coordinator)</button>';
+  el.innerHTML = '<b>Needs attention</b><ul style="margin:6px 0;padding-left:20px">' + problems.map(p => '<li>' + esc(p) + '</li>').join('') +
+    '</ul><button onclick="problems=[];store.set(\'problems\',[]);renderProblems()">Clear (after informing coordinator)</button>';
 }
 
-async function undoDelivery(id) {
-  if (!confirm('Set ' + id + ' back to Pending?')) return;
+async function undoAct(id, what) {
+  if (!confirm(`Undo ${what === 'reg' ? 'Registration' : 'Kit'} for ${id}?`)) return;
   try {
-    const r = await api('undo', {id});
-    if (r.ok && r.person) { people[id] = r.person; saveList(); showPerson(r.person); }
-    else toast(r.error || 'Undo failed');
-  } catch (e) { toast('No internet – undo needs a connection.'); }
+    const r = await api('undo', {id, what});
+    if (!r.ok) { alert(r.error); return; }
+    people[id] = applyQueued(r.person); saveList(); render(people[id]);
+  } catch (e) { alert('No internet – undo needs a connection.'); }
 }
 
 /* ---------------- scanner ---------------- */
 function onScan(text) {
-  const code = String(text).trim().toUpperCase();
-  const now = Date.now();
-  if (code === lastScan.code && now - lastScan.t < 4000) return;
-  lastScan = {code, t: now};
-  pauseScanner();
-  lookupLocal(code);
+  const code = String(text).trim(); const now = Date.now();
+  if (code === last.code && now - last.t < 4000) return;   // same QR still in front of camera
+  last = {code, t: now};
+  openPerson(resolve(code), code);
 }
-function pauseScanner() {
-  if (scanner && scanning) { try { scanner.pause(true); } catch (e) {} }
-  $('btnNext').classList.remove('hidden');
-}
-function resumeAfterResult() { /* volunteer taps "Scan next" when ready */ }
-function resumeScanner() {
-  currentId = null;
-  $('resultBox').innerHTML = '';
-  $('btnNext').classList.add('hidden');
-  if (scanner && scanning) { try { scanner.resume(); } catch (e) {} }
-  window.scrollTo({top: 0, behavior: 'smooth'});
-}
-async function toggleCamera() {
-  if (typeof Html5Qrcode === 'undefined') { toast('Scanner library did not load (no internet when page opened). Use "Type ID".'); return; }
-  if (scanning) {
-    await scanner.stop(); scanning = false; $('btnCam').textContent = 'Start camera'; $('btnNext').classList.add('hidden'); return;
-  }
-  scanner = scanner || new Html5Qrcode('reader', {formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE], verbose: false});
+async function toggleCam() {
+  if (typeof Html5Qrcode === 'undefined') { $('camMsg').textContent = 'Scanner did not load (no internet when the page opened). Reload the page, or use search.'; return; }
+  if (scanning) { await scanner.stop(); scanning = false; $('btnCam').textContent = 'Start camera'; return; }
+  scanner = scanner || new Html5Qrcode('reader', {formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE], verbose: false,
+    experimentalFeatures: {useBarCodeDetectorIfSupported: true}});
   try {
-    await scanner.start({facingMode: 'environment'}, {fps: 12, qrbox: (w, h) => { const s = Math.floor(Math.min(w, h) * 0.7); return {width: s, height: s}; }}, onScan, () => {});
-    scanning = true; $('btnCam').textContent = 'Stop camera'; toast('Point the camera at the QR code.');
+    await scanner.start({facingMode: 'environment'},
+      {fps: 10, qrbox: (w, h) => { const s = Math.max(160, Math.floor(Math.min(w, h) * 0.7)); return {width: s, height: s}; },
+       disableFlip: true, videoConstraints: {facingMode: 'environment'}}, onScan, () => {});
+    scanning = true; $('btnCam').textContent = 'Stop camera'; $('camMsg').textContent = 'Camera on – show the QR code.';
   } catch (e) {
-    toast('Camera not available: ' + e + '. Allow camera permission for this site, or use "Type ID".');
+    $('camMsg').innerHTML = 'Camera not available: ' + esc(e) + '.<br>iPhone: open this link in <b>Safari</b> (not inside WhatsApp/Gmail), ' +
+      'and allow camera: Settings → Safari → Camera → Allow. Or use <b>Scan with photo</b>.';
   }
+}
+
+async function scanPhoto(file) {
+  if (!file) return;
+  if (typeof Html5Qrcode === 'undefined') { $('camMsg').textContent = 'Scanner did not load. Reload the page, or use search.'; return; }
+  $('camMsg').textContent = 'Reading photo…';
+  try {
+    if (scanning) { await scanner.stop(); scanning = false; $('btnCam').textContent = 'Start camera'; }
+    const ph = new Html5Qrcode('photoBox', {formatsToSupport: [Html5QrcodeSupportedFormats.QR_CODE], verbose: false});
+    const text = await ph.scanFile(file, false);
+    $('camMsg').textContent = '';
+    last = {code: '', t: 0};
+    onScan(text);
+  } catch (e) {
+    $('camMsg').textContent = 'No QR code found in the photo. Take it closer, straight on, with the QR filling most of the picture.';
+  } finally { $('inPhoto').value = ''; }
 }
 
 /* ---------------- search ---------------- */
-async function doSearch() {
+function localSearch() {
   const q = $('inSearch').value.trim();
   const out = $('searchOut');
-  if (q.length < 3) { out.innerHTML = '<p class="small">Type at least 3 characters.</p>'; return; }
-  const ql = q.toLowerCase();
-  let res = Object.values(people).filter(p => p.name.toLowerCase().includes(ql) || p.id.toLowerCase().includes(ql)).slice(0, 15);
-  if (!res.length || /[@\d]/.test(q)) {
-    out.innerHTML = '<p class="small">Searching email / phone on server…</p>';
-    try { const r = await api('search', {q}); if (r.ok) res = r.people; } catch (e) {}
-  }
-  out.innerHTML = res.length ? res.map(p => `<div class="list-item" onclick="lookupLocal('${esc(p.id)}')">
-      <b>${esc(p.name)}</b> <span class="badge ${String(p.status).toLowerCase() === 'delivered' ? 'b-d' : 'b-p'}">${esc(p.status)}</span>
-      <div class="small">${esc(p.id)} · ${esc(p.category)}${p.inst ? ' · ' + esc(p.inst) : ''}</div></div>`).join('')
-    : '<p class="small">No match. Check spelling, or send to Spot registration.</p>';
+  if (q.length < 2) { out.innerHTML = ''; return; }
+  const Q = q.toUpperCase(), ql = q.toLowerCase();
+  let res;
+  if (/^\d{3,5}$/.test(q)) res = Object.values(people).filter(p => p.id.split('-')[1] === q);
+  else if (/^[A-Z]{2}-?\d+$/i.test(q)) { const id = Q.includes('-') ? Q : Q.slice(0, 2) + '-' + Q.slice(2); res = people[id] ? [people[id]] : Object.values(people).filter(p => p.id.startsWith(id)); }
+  else res = Object.values(people).filter(p => p.n.toLowerCase().includes(ql));
+  showList(res.slice(0, 20), q);
+}
+function showList(res, q) {
+  $('searchOut').innerHTML = res.length ? res.map(p => `<div class="li" onclick="pick('${esc(p.id)}')">
+      <b>${esc(p.n)}</b> <span class="pill">${esc(p.id)}</span> <span class="pill">Desk ${esc(p.d)}</span>
+      ${p.rs === DONE.reg ? '<span class="pill p-ok">Reg ✓</span>' : ''}${p.ks === DONE.kit ? '<span class="pill p-ok">Kit ✓</span>' : ''}
+      <div class="small">${esc(p.a)}</div></div>`).join('')
+    : `<p class="small">No match for "${esc(q)}". Try part of the name, the ID number, or "Email / phone".</p>`;
+}
+function pick(id) { $('inSearch').value = ''; $('searchOut').innerHTML = ''; openPerson(people[id]); }
+async function serverSearch() {
+  const q = $('inSearch').value.trim();
+  if (q.length < 3) { $('searchOut').innerHTML = '<p class="small">Type at least 3 characters of the email or 6 digits of the phone.</p>'; return; }
+  $('searchOut').innerHTML = '<p class="small">Searching…</p>';
+  try { const r = await api('search', {q}); if (r.ok) { r.people.forEach(p => { if (!people[p.id]) people[p.id] = p; }); showList(r.people, q); } }
+  catch (e) { $('searchOut').innerHTML = '<p class="small">No internet – only name / ID search works offline.</p>'; }
 }
 
-/* ---------------- spot registration ---------------- */
-async function doRegister() {
-  const person = {name: $('rName').value.trim(), email: $('rEmail').value.trim(), phone: $('rPhone').value.trim(),
-                  category: $('rCat').value, inst: $('rInst').value.trim()};
-  if (!person.name) { alert('Name is required'); return; }
-  $('btnReg').disabled = true; $('btnReg').textContent = 'Saving…';
-  try {
-    const r = await api('register', {person, deliverNow: true});
-    if (!r.ok) { alert(r.error); return; }
-    people[r.person.id] = r.person; saveList();
-    if (r.result === 'exists') {
-      showPerson(r.person, {note: 'This email is already registered.'});
-    } else {
-      beep(true);
-      $('resultBox').innerHTML = `<div class="result r-green"><h3>✓ Registered + kit delivered</h3><h2>${esc(r.person.name)}</h2>
-        <div class="big" style="font-size:28px">${esc(r.person.id)}</div><div class="meta">Write this ID on the kit label.</div></div>`;
-      ['rName', 'rEmail', 'rPhone', 'rInst'].forEach(k => $(k).value = '');
-    }
-    $('resultBox').scrollIntoView({behavior: 'smooth'});
-  } catch (e) {
-    alert('No internet. Spot registration needs a connection — note the details on paper and add them later.');
-  } finally { $('btnReg').disabled = false; $('btnReg').textContent = 'Register + give kit'; }
-}
-
-/* ---------------- stats ---------------- */
-async function doStats() {
+/* ---------------- counts ---------------- */
+async function stats() {
   $('statsOut').innerHTML = '<p class="small">Loading…</p>';
   try {
-    const r = await api('stats');
-    if (!r.ok) { $('statsOut').innerHTML = esc(r.error); return; }
+    const r = await api('stats'); if (!r.ok) { $('statsOut').textContent = r.error; return; }
     const s = r.stats;
-    let h = `<p><b>${s.delivered}</b> of <b>${s.total}</b> kits delivered (${s.total ? Math.round(100 * s.delivered / s.total) : 0}%)</p><table>`;
-    for (const [k, v] of Object.entries(s.byCategory)) h += `<tr><td>${esc(k)}</td><td>${v.delivered} / ${v.total}</td></tr>`;
-    h += '</table><p class="small" style="margin-top:10px">By desk</p><table>';
-    for (const [k, v] of Object.entries(s.byDesk).sort()) h += `<tr><td>${esc(k)}</td><td>${v}</td></tr>`;
+    let h = `<p><b>${s.reg}</b> / ${s.total} registered · <b>${s.kit}</b> kits delivered</p><table><tr><th>Desk</th><th>Reg</th><th>Kit</th><th>Total</th></tr>`;
+    Object.keys(s.byDesk).sort((a, b) => parseInt(a.slice(5)) - parseInt(b.slice(5))).forEach(d => {
+      const v = s.byDesk[d]; h += `<tr><td>${esc(d)}</td><td>${v.reg}</td><td>${v.kit}</td><td>${v.total}</td></tr>`; });
     $('statsOut').innerHTML = h + '</table>';
   } catch (e) { $('statsOut').innerHTML = '<p class="small">No internet.</p>'; }
 }
 
-/* ---------------- login ---------------- */
-async function doLogin() {
-  const pin = $('inPin').value.trim();
-  const desk = $('inDesk').value;
-  let serves = $('inServes').value;
-  if (desk === 'Spot registration' || desk === 'Coordinator') serves = 'ALL';
+/* ---------------- sign-in ---------------- */
+function fillDesks() {
+  let h = ''; for (let i = 1; i <= NUM_DESKS; i++) h += `<option value="${i}">Desk ${i}</option>`;
+  $('inDesk').innerHTML = h + '<option value="0">Coordinator</option>';
+}
+async function login() {
+  const deskNo = parseInt($('inDesk').value, 10);
+  cfg = {desk: deskNo ? 'Desk ' + deskNo : 'Coordinator', deskNo, pin: $('inPin').value.trim(), admin: false};
   $('loginMsg').textContent = 'Checking…';
-  cfg = {desk, serves, pin, admin: false};
   try {
     const r = await api('ping');
     if (!r.ok) { $('loginMsg').textContent = r.error; cfg = null; return; }
     cfg.admin = !!r.admin;
-  } catch (e) {
-    $('loginMsg').textContent = 'Cannot reach the server. Check internet and the SCRIPT_URL setting.'; cfg = null; return;
-  }
-  LS.set('cfg', cfg);
+    if (!deskNo && !cfg.admin) { $('loginMsg').textContent = 'Coordinator needs the coordinator PIN.'; cfg = null; return; }
+  } catch (e) { $('loginMsg').textContent = 'Cannot reach the server. Check the internet and SCRIPT_URL.'; cfg = null; return; }
+  store.set('cfg', cfg);
   $('loginMsg').textContent = 'Downloading attendee list…';
-  await refreshList(true);
-  startApp();
+  await refreshList();
+  start();
+}
+function start() {
+  $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+  $('adminCard').classList.toggle('hidden', !cfg.admin);
+  header(); renderProblems(); pump();
 }
 
-function startApp() {
-  $('login').classList.add('hidden');
-  $('app').classList.remove('hidden');
-  const spot = cfg.desk === 'Spot registration' || cfg.admin;
-  $('regCard').classList.toggle('hidden', !spot);
-  $('adminCard').classList.toggle('hidden', !cfg.admin && cfg.desk !== 'Coordinator');
-  renderHeader(); renderProblems();
-}
-
-/* ---------------- wire up ---------------- */
-$('btnLogin').onclick = doLogin;
-$('inPin').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
-$('btnCam').onclick = toggleCamera;
-$('btnNext').onclick = resumeScanner;
-$('btnFind').onclick = () => { lookupLocal($('inId').value); $('inId').value = ''; };
-$('inId').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnFind').click(); });
-$('btnSearch').onclick = doSearch;
-$('inSearch').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
-$('btnShowReg').onclick = () => $('regForm').classList.toggle('hidden');
-$('btnReg').onclick = doRegister;
-$('btnStats').onclick = doStats;
-$('btnReload').onclick = async () => { toast('Reloading…'); toast(await refreshList(true) ? 'List updated.' : 'Could not reload (offline?).'); };
-$('lnkLogout').onclick = e => {
+/* ---------------- wire-up ---------------- */
+fillDesks();
+$('btnLogin').onclick = login;
+$('inPin').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
+$('btnCam').onclick = toggleCam;
+$('lnkPhoto').onclick = e => { e.preventDefault(); $('inPhoto').click(); };
+$('inPhoto').onchange = e => scanPhoto(e.target.files[0]);
+$('btnClear').onclick = () => { shownId = null; $('result').innerHTML = ''; last = {code: '', t: 0}; };
+$('inSearch').addEventListener('input', localSearch);
+$('inSearch').addEventListener('keydown', e => { if (e.key === 'Enter') { const p = resolve($('inSearch').value); if (p) pick(p.id); else localSearch(); } });
+$('btnMore').onclick = serverSearch;
+$('btnStats').onclick = stats;
+$('btnReload').onclick = async () => { $('statsOut').innerHTML = '<p class="small">' + (await refreshList() ? 'List updated.' : 'Could not reload (offline?)') + '</p>'; };
+$('lnkOut').onclick = e => {
   e.preventDefault();
-  if (queue.length && !confirm(queue.length + ' deliveries have not synced yet. They stay saved on this phone. Continue?')) return;
-  LS.set('cfg', null); location.reload();
+  if (queue.length && !confirm(queue.length + ' tap(s) are still saving. They stay on this phone and will be sent after you sign in again. Continue?')) return;
+  store.set('cfg', null); location.reload();
 };
-window.addEventListener('online', () => { flushQueue(); refreshList(); });
 
-loadCachedList();
-if (cfg) {
-  startApp();
-  refreshList();
-}
-setInterval(() => { if (cfg && queue.length) flushQueue(); }, QUEUE_RETRY_SECONDS * 1000);
+loadCached();
+if (cfg) { start(); refreshList(); }
 setInterval(() => { if (cfg) refreshList(); }, LIST_REFRESH_SECONDS * 1000);
-setInterval(renderHeader, 10000);
+setInterval(header, 10000);
 </script>
 </body>
 </html>
